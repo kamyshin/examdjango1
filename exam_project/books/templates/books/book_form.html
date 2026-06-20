@@ -1,0 +1,44 @@
+{% extends 'books/base.html' %}
+{% block title %}{% if book %}Редактирование{% else %}Создание{% endif %} книги{% endblock %}
+{% block content %}
+<h1>{% if book %}Редактирование книги{% else %}Новая книга{% endif %}</h1>
+
+<form method="post" novalidate>
+    {% csrf_token %}
+    
+    <div style="margin-bottom: 15px;">
+        <label>Название книги:</label><br>
+        <input type="text" name="title" value="{{ form.title.value|default:'' }}">
+        {% if form.title.errors %}
+            <div style="color: red;">{{ form.title.errors.0 }}</div>
+        {% endif %}
+    </div>
+    
+    <div style="margin-bottom: 15px;">
+        <label>Автор:</label><br>
+        <input type="text" name="author" value="{{ form.author.value|default:'' }}">
+        {% if form.author.errors %}
+            <div style="color: red;">{{ form.author.errors.0 }}</div>
+        {% endif %}
+    </div>
+    
+    <div style="margin-bottom: 15px;">
+        <label>Год публикации:</label><br>
+        <input type="number" name="publication_year" value="{{ form.publication_year.value|default:'' }}">
+        {% if form.publication_year.errors %}
+            <div style="color: red;">{{ form.publication_year.errors.0 }}</div>
+        {% endif %}
+    </div>
+    
+    <div style="margin-bottom: 15px;">
+        <label>ISBN:</label><br>
+        <input type="text" name="isbn" value="{{ form.isbn.value|default:'' }}">
+        {% if form.isbn.errors %}
+            <div style="color: red;">{{ form.isbn.errors.0 }}</div>
+        {% endif %}
+    </div>
+    
+    <button type="submit">Сохранить</button>
+    <a href="{% url 'book_list' %}">Отмена</a>
+</form>
+{% endblock %}
