@@ -29,36 +29,6 @@
 - WhiteNoise - middleware для обслуживания статических файлов.
 - python-dotenv - загрузка переменных окружения.
 
-Структура проекта
-examdjango1/
-├── exam_project/
-│   ├── books/
-│   │   ├── migrations/
-│   │   │   └── 0001_initial.py
-│   │   ├── templates/
-│   │   │   └── books/
-│   │   │       ├── base.html
-│   │   │       ├── book_list.html
-│   │   │       ├── book_form.html
-│   │   │       └── book_confirm_delete.html
-│   │   ├── admin.py
-│   │   ├── apps.py
-│   │   ├── forms.py
-│   │   ├── middleware.py
-│   │   ├── models.py
-│   │   ├── tests.py
-│   │   ├── urls.py
-│   │   └── views.py
-│   ├── exam_project/
-│   │   ├── settings.py
-│   │   ├── urls.py
-│   │   ├── asgi.py
-│   │   └── wsgi.py
-│   ├── templates/
-│   │   └── 404.html
-│   └── manage.py
-├── .gitignore
-└── test.py
 
 Назначение основных файлов
 Файл или папка	Для чего нужен
